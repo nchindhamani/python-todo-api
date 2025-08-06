@@ -1,0 +1,41 @@
+# Just commands for the Todo API project
+
+# Create a virtual environment using uv
+init:
+    uv venv
+
+# Install dependencies using uv sync
+install:
+    uv pip install -e .
+    uv sync
+
+# Format code using ruff
+format:
+    ruff format src tests
+
+# Lint code using ruff
+lint:
+    ruff check src tests
+
+# Run unit tests
+test:
+    python -m unittest discover -s tests
+
+# Run the app locally
+run-local:
+    uvicorn src.main:app --reload
+
+# Lock dependencies
+build:
+    uv lock
+
+# Run both lint and test
+check: lint test
+
+# Clean up cache files
+clean:
+    find . -type d -name "__pycache__" -exec rm -rf {} +
+    find . -type d -name ".pytest_cache" -exec rm -rf {} +
+    find . -type d -name ".ruff_cache" -exec rm -rf {} +
+    find . -type d -name ".mypy_cache" -exec rm -rf {} +
+    rm -rf .coverage 
