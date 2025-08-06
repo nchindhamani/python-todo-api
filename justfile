@@ -6,24 +6,23 @@ init:
 
 # Install dependencies using uv sync
 install:
-    uv pip install -e .
     uv sync
 
 # Format code using ruff
 format:
-    ruff format src tests
+    uv run ruff format src tests
 
 # Lint code using ruff
 lint:
-    ruff check src tests
+    uv run ruff check src tests
 
 # Run unit tests
 test:
-    python -m unittest discover -s tests
+    uv run python -m unittest discover -s tests
 
 # Run the app locally
 run-local:
-    uvicorn src.main:app --reload
+    uv run uvicorn src.main:app --reload
 
 # Lock dependencies
 build:
